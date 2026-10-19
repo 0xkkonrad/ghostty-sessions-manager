@@ -1,0 +1,90 @@
+# ghostty-sessions-manager
+
+Tooling for running many Claude Code / Codex sessions in parallel in [Ghostty](https://ghostty.org)
+without losing track of them. Linux (GNOME/Wayland), Ghostty 1.3, Python 3 stdlib only, no root.
+
+The centre piece is `sessions`, a 56-column sidebar that treats the **session** (not the tab) as the
+unit of account:
+
+```
+══ 1 ═══════════════════════════════════════════════════
+ ├1 ⚪ Label Sync Regression                          🧹
+ ├2 🚧 Dark mode CSS for the docs
+ ├3 ⚪ Shell config split review                  🧹 ?2d
+ │ ├─ ▫  codex                                         —
+ │ └─ 🟢 Storage migration checklist               🧹 4d
+ ├4 🟢 Upload Retry Backoff                          12m
+ │ └⑂ 🟢 Profiling cold starts                        1h
+ ├5 🟢 Linter Presets Research                     🧹 1d
+ ├6 🟢 Stale Lock Cleanup                             🧹
+▶└7 🚧 Merge Conflict Resolver
+══ 2 ═══════════════════════════════════════════════════
+ └1 🔴 Webpack Build Migration                       40m
+────────────────────────────────────────────────────────
+    🟢 Spinner frame check                            0d
+    🟢 Webpack loader explainer                       0d
+       Renderer v3 latency budget                     3d
+       Split resize bug                              ?2d
+──────────────────────────────────────────────────────+3
+ s 🧹 6                                                ?
+```
+
+- `══ N ══` window N, `├N` tab N (= Ghostty `alt+N`), `├─` split, `└⑂` split forked from its parent.
+- Left emoji = live status from the Claude Code hook: ⚪ idle, 🚧 working, 🟢 finished (your turn), 🔴 blocked on you.
+- Right column = **your intent**, which outlives the tab: blank = active (🟢/🔴 rows show how long
+  they have waited), `Nd` = parked, wakes in N days, `?Nd` = unsorted, auto-archived in N days,
+  🧹 = still holds a tab, `s` closes it.
+- Below the single rule: sessions with no tab anywhere, the backlog. `0d` + 🟢 = due today.
+
+Keys: `j/k` move, `↵` focus/resume, `r` resume in a new tab, `p` park (days, note), `x` done,
+`a` re-activate, `s` sweep, `/` filter, `space` detail pane, `D` show done, `m` expand backlog, `?` help, `q` quit.
+In a Claude session: `/park [days|s] [note]`, `/done`. Typing in a parked session re-activates it.
+
+## Layout
+
+| path | what |
+|---|---|
+| `bin/sessions` | the sidebar + ledger CLI (`tui`, `map`, `log`, `park`, `done`, `touch`, `sweep`, `focus`, `resume`, `install`) |
+| `bin/ghostty-session` | 20 s snapshots of windows → tabs → splits and what runs in them; restore at login; reopen closed windows |
+| `bin/ghostty-split-run`, `bin/ghostty-window-of` | open a split in the right window over D-Bus and run a command in it |
+| `bin/claude-fork-split`, `bin/codex-fork-split` | `/fork-here`: fork the current session into a new split |
+| `hooks/tab-status.py` | Claude Code hook: status icon + short title in the tab, `.state` files the sidebar reads |
+| `skills/` | `/park`, `/done`, `/fork-here` for Claude Code |
+| `shell/bashrc-snippet.sh` | the `~/.bashrc` block that lets a fresh split pick up its command |
+| `tests/run_tests.py` | 63 checks: render, ledger, sweep with real processes, pty keys, install idempotency |
+| `docs/` | `sessions.md` (operate, reset, limits), `sessions-spec.md` (the agreed design), ghostty-session and tab-status notes |
+
+## Install
+
+```
+./install.sh            # copies bin/ hooks/ skills/ into place with dated backups, prints what is left to do
+sessions install        # wires the hook line, skills and ghostty-session integration (idempotent)
+ghostty-session install # systemd user timer + login restore + Super+Shift+T (once)
+```
+
+Then append `shell/bashrc-snippet.sh` to `~/.bashrc` if it is not there yet, and wire
+`hooks/tab-status.py` into `~/.claude/settings.json` hooks (see `docs/ghostty-tab-status.md`).
+Open the sidebar with `sessions` (left split of the focused window) or `sessions tui` in any pane.
+
+## Tests
+
+```
+python3 -I tests/run_tests.py
+```
+
+Runs against `bin/` in the repo, builds its fixtures in a temp dir, never touches real state.
+
+## State
+
+`~/.local/state/sessions/events.jsonl` (append-only intent ledger, last event per session wins),
+`~/.local/state/sessions/lineage.json`, `~/.cache/sessions/`, `~/.local/state/ghostty-session/`.
+Reset the intent of everything by deleting `events.jsonl`.
+
+## Limits
+
+- No programmatic focus of a pane on GNOME/Wayland. Ghostty's `present-surface` needs a surface id
+  nothing exposes, so `↵` on an open row shows the window title and the `alt+N` to press.
+- Split layouts of tabs you have not displayed since splitting them are a best guess (AT-SPI only
+  exposes the visible tab); membership is right, direction may not be.
+- Codex rows get a thread id only when it is readable from the process; otherwise they show `—` and
+  are never swept.
