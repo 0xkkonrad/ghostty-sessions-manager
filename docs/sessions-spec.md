@@ -87,10 +87,6 @@ This file is the agreed design brief for the build.
 
 ## TUI rendering — the agreed mockup (56 cols; width = split width, min 40; pinned section + titled rules)
 ```
-══ 📌 pinned ═══════════════════════════════════════════
-📌 🟢 Linter Presets Research                         2h
-📌    Renderer v3 latency budget                      5d
-
 ══ window 1 ════════════════════════════════════════════
  ├1 ⚪ Label Sync Regression                          🧹
  ├2 🚧 Dark mode CSS for the docs
@@ -104,6 +100,10 @@ This file is the agreed design brief for the build.
 ▶└7 🚧 Merge Conflict Resolver
 ══ window 2 ════════════════════════════════════════════
  └1 🔴 Webpack Build Migration                       40m
+
+══ 📌 pinned ═══════════════════════════════════════════
+📌 🟢 Linter Presets Research                         2h
+📌    Renderer v3 latency budget                      5d
 
 ══ history ═════════════════════════════════════════════
     🟢 Webpack loader explainer                       0d
