@@ -12,7 +12,7 @@ This file is the agreed design brief for the build.
   on the alternate screen is fine). No root. Start < 1 s, redraw < 50 ms.
 - Ghostty is the source of truth for placement. Never store placement; read it each time.
 - Never read whole transcripts. Head + tail seeks only, cached by (path, mtime, size) in
-  `~/.local/state/sessions/cache.json`.
+  `~/.cache/sessions/cache.json`.
 - The TUI must never auto-open anything (no browser, no artifacts). Printing a URL is fine.
 - Do not modify `ghostty-session` behaviour except where this spec says (program kind "sessions").
 - Follow the existing pattern of `~/.local/bin/ghostty-session`, `ghostty-split-run`,

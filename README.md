@@ -28,7 +28,7 @@ unit of account:
 ══ history ═════════════════════════════════════════════
     🟢 Webpack loader explainer                       0d
     🟢 Spinner frame check                            0d
-       closed with hook active line                  ?3d
+       Retry queue drains too early                  ?3d
        Split resize bug                              ?2d
        Local package registry                        ?1d
        Connection pool tuning plan
@@ -40,6 +40,9 @@ unit of account:
  D show done  m more       ? help       q quit
  c 🧹 5                                                ?
 ```
+
+The frame is illustrative: the test suite renders a near-identical one from synthetic fixtures, and
+`docs/sessions.md` lists where the real output differs from the design mockup.
 
 - `══ 📌 pinned ══`: sessions kept for later (no date, never decays), between the windows and the history,
   newest activity first, age on the right.
@@ -136,7 +139,7 @@ and resuming it; only `p`, `/pin`, `x` or `/done` change that.
 | `skills/` | `/park`, `/pin`, `/done`, `/fork-here` for Claude Code |
 | `codex-skills/` | `$fork-here` for Codex |
 | `shell/bashrc-snippet.sh` | the `~/.bashrc` block that lets a fresh split pick up its command |
-| `tests/run_tests.py` | 115 checks: render, ledger, search, sweep with real processes, pty keys, install idempotency |
+| `tests/run_tests.py` | 118 checks: render, ledger, search, sweep with real processes, pty keys, install idempotency |
 | `docs/` | `sessions.md` (operate, reset, limits), `sessions-spec.md` (the agreed design), ghostty-session and tab-status notes |
 
 ## Install

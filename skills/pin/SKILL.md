@@ -1,6 +1,6 @@
 ---
 name: pin
-description: Pin or unpin this session (keep it for later at the top of the sessions sidebar, no date, never decays). Use only when the user types /pin.
+description: Pin or unpin this session (keep it for later in the sessions sidebar's 📌 section, no date, never decays). Use only when the user types /pin.
 disable-model-invocation: true
 ---
 

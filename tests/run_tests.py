@@ -12,12 +12,12 @@ MOCKUP CORRECTIONS — every difference between the spec mockup (sessions-spec.m
   4. backlog order: due (wake, then recency: Webpack's transcript is newer than Spinner's; park/pin/done gestures do
      not count as activity), then wake ascending, then unsorted by recency, then someday by recency.
      Spec listed unsorted by countdown.
-  7. pinned: two pinned rows between the windows and the history (Linter = open, shows its live 🟢 and `🧹 📌` in the
-     tree; Renderer = closed, 5d since last activity), titled `══ … ═` rules (`📌 pinned`, `window N`, `history`),
-     blank lines between sections, history cap 40 so no +N here. Keys: p pin, s snooze, c close.
   5. extra rows: "closed with hook active line" (a closed session whose only ledger line is `active` must show
      in the backlog) and "someday item q" (fixture filler to exercise the +N cap).
   6. titles come from the fixture (e.g. "Spinner frame check please"), not the spec's shortened labels.
+  7. pinned: two pinned rows between the windows and the history (Linter = open, shows its live 🟢 and `🧹 📌` in the
+     tree; Renderer = closed, 5d since last activity), titled `══ … ═` rules (`📌 pinned`, `window N`, `history`),
+     blank lines between sections, history cap 40 so no +N here. Keys: p pin, s snooze, c close.
 """
 import fcntl
 import functools
@@ -657,7 +657,7 @@ try:
     send(fdm, b"k"); scr = strip_ansi(send(fdm, b"x", 0.8))
     last = ledger3()[-1]
     check("pty: x writes done", last["sid"] == SIDS["a"] and last["state"] == "done", str(last))
-    send(fdm, b"a")                                  # back to active so the i-toggle test below starts clean
+    send(fdm, b"a")                                  # back to active so the p pin/unpin test below starts clean
     n1 = len(ledger3())
     scr = strip_ansi(send(fdm, b"r", 0.6))
     check("pty: r on an open row → focus hint, no resume", '→ "Container Image Layers Analysis" · alt+1' in scr and len(ledger3()) == n1, scr[-300:])

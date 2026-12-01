@@ -22,7 +22,7 @@ Tool: `~/.local/bin/sessions` (python3 stdlib, one file, no root). Tests: `tests
     🟢 Spinner frame check                            0d   parked and due today
        Renderer v4 budget                             3d   parked, wakes in 3 days
        Split resize bug                              ?2d   closed, unmarked (or only "active"): archived in 2 days
-       Connection pool tuning plan                        parked someday
+       Connection pool tuning plan                         parked someday
 ══════════════════════════════════════════════════════+3   hidden history rows (cap 40; m shows all)
                                                            (blank line)
 ══ keys ════════════════════════════════════════════════   cheatsheet, keys bold yellow (hidden under 20 rows / 53 cols)
@@ -178,7 +178,7 @@ Uninstall: `cp ~/.claude/hooks/tab-status.py.bak-YYYYMMDD ~/.claude/hooks/tab-st
 `cp ~/.local/bin/ghostty-session.bak-YYYYMMDD ~/.local/bin/ghostty-session`; `rm -r ~/.claude/skills/park
 ~/.claude/skills/done ~/.local/state/sessions ~/.cache/sessions ~/.local/bin/sessions`.
 Reset intent only: delete `~/.local/state/sessions/events.jsonl` (and `lineage.json`).
-Tests: `python3 -I tests/run_tests.py` (from the repo root) — 115 checks, fixtures in a temp dir, real throwaway
+Tests: `python3 -I tests/run_tests.py` (from the repo root) — 118 checks, fixtures in a temp dir, real throwaway
 process trees for the sweep checks (including the kill-time snapshot re-check), a pty for keys/SIGWINCH/SIGTERM.
 
 ## Deviations from the spec mockup (also listed at the top of run_tests.py)

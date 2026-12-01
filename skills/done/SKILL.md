@@ -10,4 +10,4 @@ Run exactly this, with no other steps first (it takes no arguments):
 sessions done "$CLAUDE_CODE_SESSION_ID"
 ```
 
-Reply with one line: done, and that the tab can be swept from the sessions sidebar (`s`). If it fails, show the error verbatim.
+Reply with one line: done, and that the tab can be closed from the sessions sidebar (`c`). If it fails, show the error verbatim.

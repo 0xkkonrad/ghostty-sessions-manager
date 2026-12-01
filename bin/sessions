@@ -1875,7 +1875,7 @@ def install_ghostty_session():
 
 PIN_SKILL = '''---
 name: pin
-description: Pin or unpin this session (keep it for later at the top of the sessions sidebar, no date, never decays). Use only when the user types /pin.
+description: Pin or unpin this session (keep it for later in the sessions sidebar's 📌 section, no date, never decays). Use only when the user types /pin.
 disable-model-invocation: true
 ---
 
@@ -1948,7 +1948,7 @@ Run exactly this, with no other steps first (it takes no arguments):
 sessions done "$CLAUDE_CODE_SESSION_ID"
 ```
 
-Reply with one line: done, and that the tab can be swept from the sessions sidebar (`s`). If it fails, show the error verbatim.
+Reply with one line: done, and that the tab can be closed from the sessions sidebar (`c`). If it fails, show the error verbatim.
 '''
     if read(done_) != done_text:
         done_.parent.mkdir(parents=True, exist_ok=True)
