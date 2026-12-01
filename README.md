@@ -153,6 +153,7 @@ and resuming it; only `p`, `/pin`, `x` or `/done` change that.
 | `tests/run_tests.py` | 118 checks: render, ledger, search, sweep with real processes, pty keys, install idempotency |
 | `docs/` | `sessions.md` (operate, reset, limits), `sessions-spec.md` (the agreed design), ghostty-session and tab-status notes |
 | `assets/logo.png` | the project logo |
+| `site/` | the landing page, deployed to GitHub Pages by `.github/workflows/pages.yml` |
 
 ## Install
 
