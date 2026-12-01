@@ -1,7 +1,18 @@
-# ghostty-sessions-manager
+<p align="center">
+  <img src="assets/logo.png" width="160" alt="ghostty-sessions-manager logo: a white ghost holding a status checklist">
+</p>
 
-Tooling for running many Claude Code / Codex sessions in parallel in [Ghostty](https://ghostty.org)
-without losing track of them. Linux (GNOME/Wayland), Ghostty 1.3, Python 3 stdlib only, no root.
+<h1 align="center">ghostty-sessions-manager</h1>
+
+<p align="center">A session sidebar for Ghostty: keep track of many Claude Code and Codex sessions at once.</p>
+
+<p align="center">
+  <a href="https://0xkkonrad.github.io/ghostty-sessions-manager/">Landing page</a> ·
+  <a href="docs/">Docs</a>
+</p>
+
+Runs on Linux (GNOME/Wayland) with [Ghostty](https://ghostty.org) 1.3 and Python 3 (stdlib only);
+no root needed.
 
 The centre piece is `sessions`, a 56-column sidebar that treats the **session** (not the tab) as the
 unit of account:
@@ -141,6 +152,7 @@ and resuming it; only `p`, `/pin`, `x` or `/done` change that.
 | `shell/bashrc-snippet.sh` | the `~/.bashrc` block that lets a fresh split pick up its command |
 | `tests/run_tests.py` | 118 checks: render, ledger, search, sweep with real processes, pty keys, install idempotency |
 | `docs/` | `sessions.md` (operate, reset, limits), `sessions-spec.md` (the agreed design), ghostty-session and tab-status notes |
+| `assets/logo.png` | the project logo |
 
 ## Install
 
