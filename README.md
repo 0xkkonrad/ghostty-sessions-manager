@@ -7,7 +7,7 @@
 <p align="center">A session sidebar for Ghostty: keep track of many Claude Code and Codex sessions at once.</p>
 
 <p align="center">
-  <a href="https://0xkkonrad.github.io/ghostty-sessions-manager/">Landing page</a> ·
+  <a href="https://kkonrad.com/ghostty-sessions-manager/">Landing page</a> ·
   <a href="docs/">Docs</a>
 </p>
 
